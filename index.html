@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <link rel="manifest" href="manifest.json">
+    <title>Aplikasi Hutang Piutang</title>
+    <style>
+        /* CSS SAMA PERSIS SEPERTI SEBELUMNYA */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 10px; -webkit-tap-highlight-color: transparent; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center; }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 20px; background: #f8f9fa; border-bottom: 2px solid #e9ecef; }
+        .stat-card { background: white; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .stat-card .number { font-size: 28px; font-weight: bold; color: #667eea; margin: 5px 0; }
+        .stat-card .label { font-size: 12px; color: #6c757d; text-transform: uppercase; }
+        .content { padding: 20px; }
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab { flex: 1; min-width: 120px; padding: 12px 20px; border: none; background: #e9ecef; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
+        .tab.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #495057; font-size: 14px; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: border-color 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #667eea; }
+        .btn { padding: 12px 24px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-block; text-align: center; touch-action: manipulation; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 100%; }
+        .btn-success { background: #28a745; color: white; }
+        .btn-danger { background: #dc3545; color: white; }
+        .btn-warning { background: #ffc107; color: #000; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-sm { padding: 8px 16px; font-size: 14px; }
+        .search-box { margin-bottom: 20px; }
+        .search-box input { width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; }
+        .agent-list { display: grid; gap: 15px; }
+        .agent-card { background: white; border: 2px solid #e9ecef; border-radius: 15px; padding: 15px; transition: all 0.3s; }
+        .agent-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .agent-info h3 { font-size: 18px; color: #495057; margin-bottom: 5px; }
+        .agent-info p { font-size: 14px; color: #6c757d; margin: 3px 0; }
+        .agent-type { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .type-1 { background: #fff3cd; color: #856404; }
+        .type-2 { background: #d1ecf1; color: #0c5460; }
+        .agent-debt { background: #f8f9fa; padding: 10px; border-radius: 10px; margin: 10px 0; }
+        .debt-amount { font-size: 20px; font-weight: bold; color: #dc3545; }
+        .agent-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+        .agent-actions .btn { flex: 1; min-width: 100px; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto; padding: 20px; }
+        .modal.active { display: flex; align-items: flex-start; justify-content: center; }
+        .modal-content { background: white; border-radius: 20px; padding: 25px; max-width: 500px; width: 100%; margin: auto; position: relative; }
+        .close-modal { position: absolute; top: 15px; right: 15px; background: #e9ecef; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .debt-item { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #667eea; }
+        .debt-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 5px; }
+        .debt-item-info { font-size: 14px; color: #6c757d; }
+        .debt-item-amount { font-size: 18px; font-weight: bold; color: #dc3545; }
+        .status-badge { padding: 4px 10px; border-radius: 15px; font-size: 12px; font-weight: 600; }
+        .status-belum { background: #f8d7da; color: #721c24; }
+        .history-item { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #28a745; }
+        .history-date { font-size: 12px; color: #6c757d; margin-bottom: 5px; }
+        .history-amount { font-size: 16px; font-weight: bold; color: #28a745; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #6c757d; }
+        .empty-state-icon { font-size: 60px; margin-bottom: 15px; }
+        .hidden { display: none; }
+        .customer-list { max-height: 300px; overflow-y: auto; margin: 15px 0; }
+        .payment-form { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px; }
+        @media (max-width: 768px) { body { padding: 5px; } .dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; } .tabs { flex-direction: column; } .tab { width: 100%; } .agent-actions { flex-direction: column; } .agent-actions .btn { width: 100%; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💰 Aplikasi Hutang Piutang</h1>
+            <p>Kelola hutang agen dengan mudah</p>
+        </div>
+        <div class="dashboard">
+            <div class="stat-card"><div class="label">Total Agen</div><div class="number" id="totalAgen">0</div></div>
+            <div class="stat-card"><div class="label">Total Hutang</div><div class="number" id="totalHutang">0</div></div>
+            <div class="stat-card"><div class="label">Type 1</div><div class="number" id="totalType1">0</div></div>
+            <div class="stat-card"><div class="label">Type 2</div><div class="number" id="totalType2">0</div></div>
+        </div>
+        <div class="content">
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('daftar')">📋 Daftar Agen</button>
+                <button class="tab" onclick="showTab('tambah')">➕ Tambah Agen</button>
+            </div>
+            <div id="tab-daftar" class="tab-content">
+                <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Cari agen..." oninput="searchAgents()"></div>
+                <div class="agent-list" id="agentList"></div>
+            </div>
+            <div id="tab-tambah" class="tab-content hidden">
+                <form id="agentForm">
+                    <input type="hidden" id="agentId">
+                    <div class="form-group"><label>Nama Agen</label><input type="text" id="agentName" required></div>
+                    <div class="form-group"><label>Alamat</label><textarea id="agentAddress" rows="3" required></textarea></div>
+                    <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="agentPhone" required></div>
+                    <div class="form-group"><label>Type Agen</label><select id="agentType" required><option value="">Pilih Type</option><option value="1">Type 1 - Global</option><option value="2">Type 2 - Per Customer</option></select></div>
+                    <button type="submit" class="btn btn-primary">💾 Simpan Agen</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalDebt1" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalDebt1')">×</button><h2 id="modalDebt1Title">Kelola Hutang</h2><div id="debt1List" style="margin: 20px 0;"></div><div class="payment-form"><h3>Tambah Hutang Baru</h3><div class="form-group"><label>Nominal</label><input type="text" id="debt1Amount" oninput="formatNumber(this)"></div><button class="btn btn-primary" onclick="addDebt1()">➕ Tambah</button></div><div class="payment-form" style="margin-top: 15px;"><h3>Bayar Hutang</h3><div class="form-group"><label>Nominal</label><input type="text" id="payment1Amount" oninput="formatNumber(this)"></div><button class="btn btn-success" onclick="payDebt1()">💵 Bayar</button></div></div></div>
+    <div id="modalDebt2" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalDebt2')">×</button><h2 id="modalDebt2Title">Kelola Hutang</h2><div id="debt2List" class="customer-list" style="margin: 20px 0;"></div><div class="payment-form"><h3>Tambah Hutang Customer</h3><div class="form-group"><label>Nama</label><input type="text" id="customerName"></div><div class="form-group"><label>Nominal</label><input type="text" id="debt2Amount" oninput="formatNumber(this)"></div><button class="btn btn-primary" onclick="addDebt2()">➕ Tambah</button></div><div class="payment-form" style="margin-top: 15px;"><h3>Bayar Customer</h3><div class="form-group"><label>Pilih</label><select id="paymentCustomer"></select></div><div class="form-group"><label>Nominal</label><input type="text" id="payment2Amount" oninput="formatNumber(this)"></div><button class="btn btn-success" onclick="payDebt2()">💵 Bayar</button></div></div></div>
+    <div id="modalHistory" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalHistory')">×</button><h2 id="modalHistoryTitle">Riwayat</h2><div id="historyList" style="margin: 20px 0;"></div></div></div>
+
+    <script>
+        let agents = JSON.parse(localStorage.getItem('agents')) || [];
+        let currentAgentId = null;
+        function saveData() { localStorage.setItem('agents', JSON.stringify(agents)); updateDashboard(); }
+        function updateDashboard() {
+            document.getElementById('totalAgen').textContent = agents.length;
+            document.getElementById('totalType1').textContent = agents.filter(a => a.type === '1').length;
+            document.getElementById('totalType2').textContent = agents.filter(a => a.type === '2').length;
+            let totalDebt = 0;
+            agents.forEach(agent => { totalDebt += (agent.type === '1' ? agent.debts.reduce((s, d) => s + (d.amount - d.paid), 0) : agent.customers.reduce((s, c) => s + (c.amount - c.paid), 0)); });
+            document.getElementById('totalHutang').textContent = formatRupiah(totalDebt);
+        }
+        function formatRupiah(a) { return 'Rp ' + a.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+        function formatNumber(i) { let v = i.value.replace(/\D/g, ''); i.value = v.replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+        function parseNumber(s) { return parseInt(s.replace(/\./g, '')) || 0; }
+        function formatDate(d) { const dt = new Date(d); return `${String(dt.getDate()).padStart(2,'0')}-${String(dt.getMonth()+1).padStart(2,'0')}-${dt.getFullYear()}`; }
+        function showTab(t) { document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden')); document.querySelectorAll('.tab').forEach(e => e.classList.remove('active')); document.getElementById('tab-' + t).classList.remove('hidden'); event.target.classList.add('active'); if (t === 'daftar') renderAgents(); }
+        function renderAgents(f = '') {
+            const l = document.getElementById('agentList'); const fl = agents.filter(a => a.name.toLowerCase().includes(f.toLowerCase()));
+            if (fl.length === 0) { l.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><p>Belum ada agen</p></div>`; return; }
+            l.innerHTML = fl.map(a => { let td = a.type === '1' ? a.debts.reduce((s, d) => s + (d.amount - d.paid), 0) : a.customers.reduce((s, c) => s + (c.amount - c.paid), 0); return `<div class="agent-card"><div class="agent-header"><div class="agent-info"><h3>${a.name}</h3><p>📍 ${a.address}</p><p>📱 ${a.phone}</p></div><span class="agent-type type-${a.type}">Type ${a.type}</span></div><div class="agent-debt"><div>Sisa Hutang:</div><div class="debt-amount">${formatRupiah(td)}</div></div><div class="agent-actions"><button class="btn btn-primary btn-sm" onclick="manageDebt(${a.id})">💰 Kelola</button><button class="btn btn-info btn-sm" onclick="showHistory(${a.id})">📋 Riwayat</button><button class="btn btn-warning btn-sm" onclick="editAgent(${a.id})">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="deleteAgent(${a.id})">🗑️ Hapus</button></div></div>`; }).join('');
+        }
+        function searchAgents() { renderAgents(document.getElementById('searchInput').value); }
+        document.getElementById('agentForm').addEventListener('submit', function(e) { e.preventDefault(); const id = document.getElementById('agentId').value; const a = { id: id ? parseInt(id) : Date.now(), name: document.getElementById('agentName').value, address: document.getElementById('agentAddress').value, phone: document.getElementById('agentPhone').value, type: document.getElementById('agentType').value, debts: [], customers: [], history: [] }; if (id) { const i = agents.findIndex(x => x.id === parseInt(id)); a.debts = agents[i].debts; a.customers = agents[i].customers; a.history = agents[i].history; agents[i] = a; } else { agents.push(a); } saveData(); this.reset(); document.getElementById('agentId').value = ''; showTab('daftar'); document.querySelector('.tab').click(); });
+        function editAgent(id) { const a = agents.find(x => x.id === id); document.getElementById('agentId').value = a.id; document.getElementById('agentName').value = a.name; document.getElementById('agentAddress').value = a.address; document.getElementById('agentPhone').value = a.phone; document.getElementById('agentType').value = a.type; showTab('tambah'); document.querySelectorAll('.tab')[1].click(); }
+        function deleteAgent(id) { if (confirm('Yakin hapus?')) { agents = agents.filter(a => a.id !== id); saveData(); renderAgents(); } }
+        function manageDebt(id) { currentAgentId = id; const a = agents.find(x => x.id === id); if (a.type === '1') { document.getElementById('modalDebt1Title').textContent = a.name; renderDebt1(); document.getElementById('modalDebt1').classList.add('active'); } else { document.getElementById('modalDebt2Title').textContent = a.name; renderDebt2(); document.getElementById('modalDebt2').classList.add('active'); } }
+        function renderDebt1() { const a = agents.find(x => x.id === currentAgentId); const ac = a.debts.filter(d => d.amount - d.paid > 0); document.getElementById('debt1List').innerHTML = ac.length === 0 ? '<p style="text-align:center;color:#6c757d;">Belum ada hutang</p>' : ac.map((d, i) => `<div class="debt-item"><div class="debt-item-header"><div><strong>Hutang #${i+1}</strong><div class="debt-item-info">${formatDate(d.date)}</div></div><span class="status-badge status-belum">Belum Lunas</span></div><div class="debt-item-amount">${formatRupiah(d.amount - d.paid)}</div></div>`).join(''); }
+        function addDebt1() { const am = parseNumber(document.getElementById('debt1Amount').value); if (am <= 0) return alert('Nominal salah'); const a = agents.find(x => x.id === currentAgentId); a.debts.push({ id: Date.now(), amount: am, paid: 0, date: new Date().toISOString(), payments: [] }); a.history.push({ type: 'tambah', amount: am, date: new Date().toISOString(), description: 'Tambah hutang' }); saveData(); document.getElementById('debt1Amount').value = ''; renderDebt1(); renderAgents(); }
+        function payDebt1() { const pa = parseNumber(document.getElementById('payment1Amount').value); if (pa <= 0) return alert('Nominal salah'); const a = agents.find(x => x.id === currentAgentId); let rem = pa; for (let d of a.debts) { if (rem <= 0) break; const out = d.amount - d.paid; if (out > 0) { const pay = Math.min(rem, out); d.paid += pay; rem -= pay; d.payments.push({ amount: pay, date: new Date().toISOString() }); } } if (rem > 0) return alert('Melebihi hutang'); a.history.push({ type: 'bayar', amount: pa, date: new Date().toISOString(), description: 'Bayar hutang' }); saveData(); document.getElementById('payment1Amount').value = ''; renderDebt1(); renderAgents(); }
+        function renderDebt2() { const a = agents.find(x => x.id === currentAgentId); const ac = a.customers.filter(c => c.amount - c.paid > 0); document.getElementById('debt2List').innerHTML = ac.length === 0 ? '<p style="text-align:center;color:#6c757d;">Belum ada</p>' : ac.map(c => `<div class="debt-item"><div class="debt-item-header"><div><strong>${c.name}</strong><div class="debt-item-info">${formatDate(c.date)}</div></div><span class="status-badge status-belum">Belum Lunas</span></div><div class="debt-item-amount">${formatRupiah(c.amount - c.paid)}</div></div>`).join(''); document.getElementById('paymentCustomer').innerHTML = '<option value="">Pilih</option>' + ac.map(c => `<option value="${c.id}">${c.name} - ${formatRupiah(c.amount - c.paid)}</option>`).join(''); }
+        function addDebt2() { const n = document.getElementById('customerName').value.trim(); const am = parseNumber(document.getElementById('debt2Amount').value); if (!n || am <= 0) return alert('Data salah'); const a = agents.find(x => x.id === currentAgentId); a.customers.push({ id: Date.now(), name: n, amount: am, paid: 0, date: new Date().toISOString(), payments: [] }); a.history.push({ type: 'tambah', amount: am, date: new Date().toISOString(), description: `Hutang ${n}` }); saveData(); document.getElementById('customerName').value = ''; document.getElementById('debt2Amount').value = ''; renderDebt2(); renderAgents(); }
+        function payDebt2() { const cid = parseInt(document.getElementById('paymentCustomer').value); const pa = parseNumber(document.getElementById('payment2Amount').value); if (!cid || pa <= 0) return alert('Data salah'); const a = agents.find(x => x.id === currentAgentId); const c = a.customers.find(x => x.id === cid); const out = c.amount - c.paid; if (pa > out) return alert('Melebihi hutang'); c.paid += pa; c.payments.push({ amount: pa, date: new Date().toISOString() }); a.history.push({ type: 'bayar', amount: pa, date: new Date().toISOString(), description: `Bayar ${c.name}` }); saveData(); document.getElementById('payment2Amount').value = ''; renderDebt2(); renderAgents(); }
+        function showHistory(id) { const a = agents.find(x => x.id === id); document.getElementById('modalHistoryTitle').textContent = a.name; document.getElementById('historyList').innerHTML = a.history.length === 0 ? '<p style="text-align:center;color:#6c757d;">Kosong</p>' : a.history.slice().reverse().map(h => `<div class="history-item"><div class="history-date">${formatDate(h.date)}</div><div>${h.description}</div><div class="history-amount">${h.type === 'tambah' ? '+' : '-'}${formatRupiah(h.amount)}</div></div>`).join(''); document.getElementById('modalHistory').classList.add('active'); }
+        function closeModal(m) { document.getElementById(m).classList.remove('active'); currentAgentId = null; }
+        renderAgents(); updateDashboard();
+
+        // === KODE AJAIB PWA (OFFLINE MODE) ===
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').then(reg => {
+                    console.log('PWA Service Worker Terdaftar!');
+                });
+            });
+        }
+    </script>
+</body>
+</html>
