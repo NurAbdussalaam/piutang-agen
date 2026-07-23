@@ -1,156 +1,1280 @@
-<!DOCTYPE html>
+<writeFile>
+<path>/tmp/index.html</path>
+<content><!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta name="theme-color" content="#667eea">
     <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23667eea'/><text y='70' x='15' font-size='60' font-weight='bold' font-family='Arial' fill='white'>J</text><text y='70' x='55' font-size='28' font-weight='bold' font-family='Arial' fill='%23ffd700'>Rp</text></svg>">
     <title>Aplikasi Hutang Piutang</title>
     <style>
-        /* CSS SAMA PERSIS SEPERTI SEBELUMNYA */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 10px; -webkit-tap-highlight-color: transparent; }
-        .container { max-width: 1200px; margin: 0 auto; background: white; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; }
-        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; text-align: center; }
-        .header h1 { font-size: 24px; margin-bottom: 5px; }
-        .header p { font-size: 14px; opacity: 0.9; }
-        .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; padding: 20px; background: #f8f9fa; border-bottom: 2px solid #e9ecef; }
-        .stat-card { background: white; padding: 15px; border-radius: 12px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-        .stat-card .number { font-size: 28px; font-weight: bold; color: #667eea; margin: 5px 0; }
-        .stat-card .label { font-size: 12px; color: #6c757d; text-transform: uppercase; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 10px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        .header-logo {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .header-logo svg { width: 40px; height: 40px; }
+        .header-text h1 { font-size: 22px; margin-bottom: 3px; }
+        .header-text p { font-size: 13px; opacity: 0.9; }
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+                .stat-card .number {
+            font-size: 26px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 5px 0;
+        }
+        .stat-card .label {
+            font-size: 11px;
+            color: #6c757d;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .stat-card.highlight .number { color: #28a745; }
         .content { padding: 20px; }
-        .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .tab { flex: 1; min-width: 120px; padding: 12px 20px; border: none; background: #e9ecef; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
-        .tab.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab {
+            flex: 1;
+min-width: 100px;
+            padding: 12px 10px;
+            border: none;
+            background: #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
         .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #495057; font-size: 14px; }
-        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; transition: border-color 0.3s; }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #667eea; }
-        .btn { padding: 12px 24px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; display: inline-block; text-align: center; touch-action: manipulation; }
-        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; width: 100%; }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+            touch-action: manipulation;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 100%;
+        }
         .btn-success { background: #28a745; color: white; }
         .btn-danger { background: #dc3545; color: white; }
         .btn-warning { background: #ffc107; color: #000; }
         .btn-info { background: #17a2b8; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
         .btn-sm { padding: 8px 16px; font-size: 14px; }
         .search-box { margin-bottom: 20px; }
-        .search-box input { width: 100%; padding: 12px; border: 2px solid #e9ecef; border-radius: 10px; font-size: 16px; }
-        .agent-list { display: grid; gap: 15px; }
-        .agent-card { background: white; border: 2px solid #e9ecef; border-radius: 15px; padding: 15px; transition: all 0.3s; }
-        .agent-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px; flex-wrap: wrap; gap: 10px; }
+        .search-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.3s;
+        }
+        .agent-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .agent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
         .agent-info h3 { font-size: 18px; color: #495057; margin-bottom: 5px; }
         .agent-info p { font-size: 14px; color: #6c757d; margin: 3px 0; }
-        .agent-type { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .agent-type {
+            padding: 5px 12px;
+             border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
         .type-1 { background: #fff3cd; color: #856404; }
         .type-2 { background: #d1ecf1; color: #0c5460; }
-        .agent-debt { background: #f8f9fa; padding: 10px; border-radius: 10px; margin: 10px 0; }
+        .agent-debt {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
         .debt-amount { font-size: 20px; font-weight: bold; color: #dc3545; }
         .agent-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
         .agent-actions .btn { flex: 1; min-width: 100px; }
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; overflow-y: auto; padding: 20px; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+                        width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px;
+        }
         .modal.active { display: flex; align-items: flex-start; justify-content: center; }
-        .modal-content { background: white; border-radius: 20px; padding: 25px; max-width: 500px; width: 100%; margin: auto; position: relative; }
-        .close-modal { position: absolute; top: 15px; right: 15px; background: #e9ecef; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-        .debt-item { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #667eea; }
-        .debt-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 5px; }
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            margin: auto;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: #e9ecef;
+            border: none;
+            width: 35px; height: 35px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .debt-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .debt-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
         .debt-item-info { font-size: 14px; color: #6c757d; }
         .debt-item-amount { font-size: 18px; font-weight: bold; color: #dc3545; }
-        .status-badge { padding: 4px 10px; border-radius: 15px; font-size: 12px; font-weight: 600; }
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-lunas { background: #d4edda; color: #155724; }
         .status-belum { background: #f8d7da; color: #721c24; }
-        .history-item { background: #f8f9fa; padding: 12px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #28a745; }
+        .history-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #28a745;
+        }
+        }
         .history-date { font-size: 12px; color: #6c757d; margin-bottom: 5px; }
         .history-amount { font-size: 16px; font-weight: bold; color: #28a745; }
         .empty-state { text-align: center; padding: 40px 20px; color: #6c757d; }
         .empty-state-icon { font-size: 60px; margin-bottom: 15px; }
         .hidden { display: none; }
         .customer-list { max-height: 300px; overflow-y: auto; margin: 15px 0; }
-        .payment-form { background: #f8f9fa; padding: 15px; border-radius: 10px; margin-top: 15px; }
-        @media (max-width: 768px) { body { padding: 5px; } .dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; } .tabs { flex-direction: column; } .tab { width: 100%; } .agent-actions { flex-direction: column; } .agent-actions .btn { width: 100%; } }
-    </style>
+        .payment-form {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        .hint-text {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+    /* Backup Section */
+    .backup-info {
+        background: linear-gradient(135deg, #e7f1ff 0%, #f0e7ff 100%);
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        border-left: 4px solid #667eea;
+    }
+    .backup-info-title {
+        font-weight: bold;
+        color: #495057;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+    .backup-info-item {
+        font-size: 13px;
+        color: #6c757d;
+        margin: 4px 0;
+    }
+    .backup-info-item strong { color: #495057; }
+    .backup-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .backup-list {
+        display: grid;
+        gap: 10px;
+    }
+    .backup-item {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .backup-item-info {
+        flex: 1;
+        min-width: 150px;
+    }
+    .backup-item-date {
+        font-weight: bold;
+        color: #495057;
+        font-size: 14px;
+    }
+    .backup-item-meta {
+        font-size: 12px;
+        color: #6c757d;
+        margin-top: 3px;
+    }
+    .backup-item-actions {
+        display: flex;
+        gap: 6px;
+    }
+    .backup-item-actions .btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    .backup-today {
+        border-color: #28a745;
+        background: #f0fff4;
+    }
+    .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #333;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 25px;
+        z-index: 2000;
+        font-size: 14px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+    .toast.show { opacity: 1; }
+    .toast.success { background: #28a745; }
+    .toast.error { background: #dc3545; }
+    
+    @media (max-width: 768px) {
+        body { padding: 5px; }
+        .header { padding: 15px; }
+        .header-text h1 { font-size: 18px; }
+        .header-text p { font-size: 12px; }
+        .header-logo { width: 40px; height: 40px; }
+        .header-logo svg { width: 32px; height: 32px; }
+        .dashboard { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 15px; }
+        .stat-card .number { font-size: 22px; }
+        .content { padding: 15px; }
+        .tabs { flex-wrap: wrap; }
+        .tab { min-width: calc(50% - 4px); font-size: 12px; padding: 10px 8px; }
+        .agent-actions { flex-direction: column; }
+        .agent-actions .btn { width: 100%; }
+        .modal-content { padding: 20px; margin: 10px; }
+        .backup-actions { grid-template-columns: 1fr; }
+    }
+</style>
+
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>💰 Aplikasi Hutang Piutang</h1>
-            <p>Kelola hutang agen dengan mudah</p>
+            <div class="header-logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <text y="70" x="10" font-size="60" font-weight="bold" font-family="Arial" fill="#667eea">J</text>
+                    <text y="70" x="52" font-size="28" font-weight="bold" font-family="Arial" fill="#d4a017">Rp</text>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Hutang Piutang</h1>
+                <p>Kelola hutang agen dengan mudah</p>
+            </div>
         </div>
-        <div class="dashboard">
-            <div class="stat-card"><div class="label">Total Agen</div><div class="number" id="totalAgen">0</div></div>
-            <div class="stat-card"><div class="label">Total Hutang</div><div class="number" id="totalHutang">0</div></div>
-            <div class="stat-card"><div class="label">Type 1</div><div class="number" id="totalType1">0</div></div>
-            <div class="stat-card"><div class="label">Type 2</div><div class="number" id="totalType2">0</div></div>
+
+    <div class="dashboard">
+        <div class="stat-card">
+            <div class="label">Total Agen</div>
+            <div class="number" id="totalAgen">0</div>
         </div>
-        <div class="content">
-            <div class="tabs">
-                <button class="tab active" onclick="showTab('daftar')">📋 Daftar Agen</button>
-                <button class="tab" onclick="showTab('tambah')">➕ Tambah Agen</button>
-            </div>
-            <div id="tab-daftar" class="tab-content">
-                <div class="search-box"><input type="text" id="searchInput" placeholder="🔍 Cari agen..." oninput="searchAgents()"></div>
-                <div class="agent-list" id="agentList"></div>
-            </div>
-            <div id="tab-tambah" class="tab-content hidden">
-                <form id="agentForm">
-                    <input type="hidden" id="agentId">
-                    <div class="form-group"><label>Nama Agen</label><input type="text" id="agentName" required></div>
-                    <div class="form-group"><label>Alamat</label><textarea id="agentAddress" rows="3" required></textarea></div>
-                    <div class="form-group"><label>Nomor WhatsApp</label><input type="tel" id="agentPhone" required></div>
-                    <div class="form-group"><label>Type Agen</label><select id="agentType" required><option value="">Pilih Type</option><option value="1">Type 1 - Global</option><option value="2">Type 2 - Per Customer</option></select></div>
-                    <button type="submit" class="btn btn-primary">💾 Simpan Agen</button>
-                </form>
-            </div>
+        <div class="stat-card highlight">
+            <div class="label">Agen Aktif</div>
+            <div class="number" id="agenAktif">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Total Hutang</div>
+            <div class="number" id="totalHutang">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Type 1</div>
+            <div class="number" id="totalType1">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="label">Type 2</div>
+            <div class="number" id="totalType2">0</div>
         </div>
     </div>
 
-    <div id="modalDebt1" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalDebt1')">×</button><h2 id="modalDebt1Title">Kelola Hutang</h2><div id="debt1List" style="margin: 20px 0;"></div><div class="payment-form"><h3>Tambah Hutang Baru</h3><div class="form-group"><label>Nominal</label><input type="text" id="debt1Amount" oninput="formatNumber(this)"></div><button class="btn btn-primary" onclick="addDebt1()">➕ Tambah</button></div><div class="payment-form" style="margin-top: 15px;"><h3>Bayar Hutang</h3><div class="form-group"><label>Nominal</label><input type="text" id="payment1Amount" oninput="formatNumber(this)"></div><button class="btn btn-success" onclick="payDebt1()">💵 Bayar</button></div></div></div>
-    <div id="modalDebt2" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalDebt2')">×</button><h2 id="modalDebt2Title">Kelola Hutang</h2><div id="debt2List" class="customer-list" style="margin: 20px 0;"></div><div class="payment-form"><h3>Tambah Hutang Customer</h3><div class="form-group"><label>Nama</label><input type="text" id="customerName"></div><div class="form-group"><label>Nominal</label><input type="text" id="debt2Amount" oninput="formatNumber(this)"></div><button class="btn btn-primary" onclick="addDebt2()">➕ Tambah</button></div><div class="payment-form" style="margin-top: 15px;"><h3>Bayar Customer</h3><div class="form-group"><label>Pilih</label><select id="paymentCustomer"></select></div><div class="form-group"><label>Nominal</label><input type="text" id="payment2Amount" oninput="formatNumber(this)"></div><button class="btn btn-success" onclick="payDebt2()">💵 Bayar</button></div></div></div>
-    <div id="modalHistory" class="modal"><div class="modal-content"><button class="close-modal" onclick="closeModal('modalHistory')">×</button><h2 id="modalHistoryTitle">Riwayat</h2><div id="historyList" style="margin: 20px 0;"></div></div></div>
+    <div class="content">
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('daftar', this)">📋 Agen</button>
+            <button class="tab" onclick="showTab('tambah', this)">➕ Tambah</button>
+            <button class="tab" onclick="showTab('backup', this)">💾 Backup</button>
+        </div>
 
-    <script>
-        let agents = JSON.parse(localStorage.getItem('agents')) || [];
-        let currentAgentId = null;
-        function saveData() { localStorage.setItem('agents', JSON.stringify(agents)); updateDashboard(); }
-        function updateDashboard() {
-            document.getElementById('totalAgen').textContent = agents.length;
-            document.getElementById('totalType1').textContent = agents.filter(a => a.type === '1').length;
-            document.getElementById('totalType2').textContent = agents.filter(a => a.type === '2').length;
-            let totalDebt = 0;
-            agents.forEach(agent => { totalDebt += (agent.type === '1' ? agent.debts.reduce((s, d) => s + (d.amount - d.paid), 0) : agent.customers.reduce((s, c) => s + (c.amount - c.paid), 0)); });
-            document.getElementById('totalHutang').textContent = formatRupiah(totalDebt);
-        }
-        function formatRupiah(a) { return 'Rp ' + a.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-        function formatNumber(i) { let v = i.value.replace(/\D/g, ''); i.value = v.replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
-        function parseNumber(s) { return parseInt(s.replace(/\./g, '')) || 0; }
-        function formatDate(d) { const dt = new Date(d); return `${String(dt.getDate()).padStart(2,'0')}-${String(dt.getMonth()+1).padStart(2,'0')}-${dt.getFullYear()}`; }
-        function showTab(t) { document.querySelectorAll('.tab-content').forEach(e => e.classList.add('hidden')); document.querySelectorAll('.tab').forEach(e => e.classList.remove('active')); document.getElementById('tab-' + t).classList.remove('hidden'); event.target.classList.add('active'); if (t === 'daftar') renderAgents(); }
-        function renderAgents(f = '') {
-            const l = document.getElementById('agentList'); const fl = agents.filter(a => a.name.toLowerCase().includes(f.toLowerCase()));
-            if (fl.length === 0) { l.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📭</div><p>Belum ada agen</p></div>`; return; }
-            l.innerHTML = fl.map(a => { let td = a.type === '1' ? a.debts.reduce((s, d) => s + (d.amount - d.paid), 0) : a.customers.reduce((s, c) => s + (c.amount - c.paid), 0); return `<div class="agent-card"><div class="agent-header"><div class="agent-info"><h3>${a.name}</h3><p>📍 ${a.address}</p><p>📱 ${a.phone}</p></div><span class="agent-type type-${a.type}">Type ${a.type}</span></div><div class="agent-debt"><div>Sisa Hutang:</div><div class="debt-amount">${formatRupiah(td)}</div></div><div class="agent-actions"><button class="btn btn-primary btn-sm" onclick="manageDebt(${a.id})">💰 Kelola</button><button class="btn btn-info btn-sm" onclick="showHistory(${a.id})">📋 Riwayat</button><button class="btn btn-warning btn-sm" onclick="editAgent(${a.id})">✏️ Edit</button><button class="btn btn-danger btn-sm" onclick="deleteAgent(${a.id})">🗑️ Hapus</button></div></div>`; }).join('');
-        }
-        function searchAgents() { renderAgents(document.getElementById('searchInput').value); }
-        document.getElementById('agentForm').addEventListener('submit', function(e) { e.preventDefault(); const id = document.getElementById('agentId').value; const a = { id: id ? parseInt(id) : Date.now(), name: document.getElementById('agentName').value, address: document.getElementById('agentAddress').value, phone: document.getElementById('agentPhone').value, type: document.getElementById('agentType').value, debts: [], customers: [], history: [] }; if (id) { const i = agents.findIndex(x => x.id === parseInt(id)); a.debts = agents[i].debts; a.customers = agents[i].customers; a.history = agents[i].history; agents[i] = a; } else { agents.push(a); } saveData(); this.reset(); document.getElementById('agentId').value = ''; showTab('daftar'); document.querySelector('.tab').click(); });
-        function editAgent(id) { const a = agents.find(x => x.id === id); document.getElementById('agentId').value = a.id; document.getElementById('agentName').value = a.name; document.getElementById('agentAddress').value = a.address; document.getElementById('agentPhone').value = a.phone; document.getElementById('agentType').value = a.type; showTab('tambah'); document.querySelectorAll('.tab')[1].click(); }
-        function deleteAgent(id) { if (confirm('Yakin hapus?')) { agents = agents.filter(a => a.id !== id); saveData(); renderAgents(); } }
-        function manageDebt(id) { currentAgentId = id; const a = agents.find(x => x.id === id); if (a.type === '1') { document.getElementById('modalDebt1Title').textContent = a.name; renderDebt1(); document.getElementById('modalDebt1').classList.add('active'); } else { document.getElementById('modalDebt2Title').textContent = a.name; renderDebt2(); document.getElementById('modalDebt2').classList.add('active'); } }
-        function renderDebt1() { const a = agents.find(x => x.id === currentAgentId); const ac = a.debts.filter(d => d.amount - d.paid > 0); document.getElementById('debt1List').innerHTML = ac.length === 0 ? '<p style="text-align:center;color:#6c757d;">Belum ada hutang</p>' : ac.map((d, i) => `<div class="debt-item"><div class="debt-item-header"><div><strong>Hutang #${i+1}</strong><div class="debt-item-info">${formatDate(d.date)}</div></div><span class="status-badge status-belum">Belum Lunas</span></div><div class="debt-item-amount">${formatRupiah(d.amount - d.paid)}</div></div>`).join(''); }
-        function addDebt1() { const am = parseNumber(document.getElementById('debt1Amount').value); if (am <= 0) return alert('Nominal salah'); const a = agents.find(x => x.id === currentAgentId); a.debts.push({ id: Date.now(), amount: am, paid: 0, date: new Date().toISOString(), payments: [] }); a.history.push({ type: 'tambah', amount: am, date: new Date().toISOString(), description: 'Tambah hutang' }); saveData(); document.getElementById('debt1Amount').value = ''; renderDebt1(); renderAgents(); }
-        function payDebt1() { const pa = parseNumber(document.getElementById('payment1Amount').value); if (pa <= 0) return alert('Nominal salah'); const a = agents.find(x => x.id === currentAgentId); let rem = pa; for (let d of a.debts) { if (rem <= 0) break; const out = d.amount - d.paid; if (out > 0) { const pay = Math.min(rem, out); d.paid += pay; rem -= pay; d.payments.push({ amount: pay, date: new Date().toISOString() }); } } if (rem > 0) return alert('Melebihi hutang'); a.history.push({ type: 'bayar', amount: pa, date: new Date().toISOString(), description: 'Bayar hutang' }); saveData(); document.getElementById('payment1Amount').value = ''; renderDebt1(); renderAgents(); }
-        function renderDebt2() { const a = agents.find(x => x.id === currentAgentId); const ac = a.customers.filter(c => c.amount - c.paid > 0); document.getElementById('debt2List').innerHTML = ac.length === 0 ? '<p style="text-align:center;color:#6c757d;">Belum ada</p>' : ac.map(c => `<div class="debt-item"><div class="debt-item-header"><div><strong>${c.name}</strong><div class="debt-item-info">${formatDate(c.date)}</div></div><span class="status-badge status-belum">Belum Lunas</span></div><div class="debt-item-amount">${formatRupiah(c.amount - c.paid)}</div></div>`).join(''); document.getElementById('paymentCustomer').innerHTML = '<option value="">Pilih</option>' + ac.map(c => `<option value="${c.id}">${c.name} - ${formatRupiah(c.amount - c.paid)}</option>`).join(''); }
-        function addDebt2() { const n = document.getElementById('customerName').value.trim(); const am = parseNumber(document.getElementById('debt2Amount').value); if (!n || am <= 0) return alert('Data salah'); const a = agents.find(x => x.id === currentAgentId); a.customers.push({ id: Date.now(), name: n, amount: am, paid: 0, date: new Date().toISOString(), payments: [] }); a.history.push({ type: 'tambah', amount: am, date: new Date().toISOString(), description: `Hutang ${n}` }); saveData(); document.getElementById('customerName').value = ''; document.getElementById('debt2Amount').value = ''; renderDebt2(); renderAgents(); }
-        function payDebt2() { const cid = parseInt(document.getElementById('paymentCustomer').value); const pa = parseNumber(document.getElementById('payment2Amount').value); if (!cid || pa <= 0) return alert('Data salah'); const a = agents.find(x => x.id === currentAgentId); const c = a.customers.find(x => x.id === cid); const out = c.amount - c.paid; if (pa > out) return alert('Melebihi hutang'); c.paid += pa; c.payments.push({ amount: pa, date: new Date().toISOString() }); a.history.push({ type: 'bayar', amount: pa, date: new Date().toISOString(), description: `Bayar ${c.name}` }); saveData(); document.getElementById('payment2Amount').value = ''; renderDebt2(); renderAgents(); }
-        function showHistory(id) { const a = agents.find(x => x.id === id); document.getElementById('modalHistoryTitle').textContent = a.name; document.getElementById('historyList').innerHTML = a.history.length === 0 ? '<p style="text-align:center;color:#6c757d;">Kosong</p>' : a.history.slice().reverse().map(h => `<div class="history-item"><div class="history-date">${formatDate(h.date)}</div><div>${h.description}</div><div class="history-amount">${h.type === 'tambah' ? '+' : '-'}${formatRupiah(h.amount)}</div></div>`).join(''); document.getElementById('modalHistory').classList.add('active'); }
-        function closeModal(m) { document.getElementById(m).classList.remove('active'); currentAgentId = null; }
-        renderAgents(); updateDashboard();
+        <div id="tab-daftar" class="tab-content">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Cari agen..." oninput="searchAgents()">
+            </div>
+            <div class="agent-list" id="agentList"></div>
+        </div>
 
-        // === KODE AJAIB PWA (OFFLINE MODE) ===
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').then(reg => {
-                    console.log('PWA Service Worker Terdaftar!');
+        <div id="tab-tambah" class="tab-content hidden">
+            <form id="agentForm">
+                <input type="hidden" id="agentId">
+                <div class="form-group">
+                    <label>Nama Agen</label>
+                    <input type="text" id="agentName" required placeholder="Masukkan nama agen">
+                </div>
+                <div class="form-group">
+                    <label>Alamat</label>
+                    <textarea id="agentAddress" rows="3" required placeholder="Masukkan alamat"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" id="agentPhone" required placeholder="08xxxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Type Agen</label>
+                    <select id="agentType" required>
+                        <option value="">Pilih Type</option>
+                        <option value="1">Type 1 - Global (Hutang tidak dirinci)</option>
+                        <option value="2">Type 2 - Per Customer (Hutang dirinci per customer)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">💾 Simpan Agen</button>
+            </form>
+        </div>
+
+        <div id="tab-backup" class="tab-content hidden">
+            <div class="backup-info">
+                <div class="backup-info-title">ℹ️ Tentang Backup Otomatis</div>
+                <div class="backup-info-item"><strong>Status:</strong> <span id="backupStatus">-</span></div>
+                <div class="backup-info-item"><strong>Backup terakhir:</strong> <span id="lastBackup">-</span></div>
+                <div class="backup-info-item"><strong>Total backup tersimpan:</strong> <span id="totalBackups">0</span> / 7</div>
+                <div class="backup-info-item"><strong>Kapasitas terpakai:</strong> <span id="backupSize">0 KB</span></div>
+                <div class="backup-info-item" style="margin-top:8px;font-size:11px;color:#856404;">💡 Backup otomatis dilakukan setiap kali aplikasi dibuka (sekali per hari). Backup > 7 hari otomatis dihapus.</div>
+            </div>
+
+            <div class="backup-actions">
+                <button class="btn btn-primary" onclick="createManualBackup()">💾 Backup Sekarang</button>
+                <button class="btn btn-info" onclick="exportBackup()">📤 Export ke File</button>
+                <button class="btn btn-warning" onclick="document.getElementById('importFile').click()">📥 Import dari File</button>
+                <button class="btn btn-danger" onclick="deleteAllBackups()">🗑️ Hapus Semua Backup</button>
+            </div>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+
+            <h3 style="margin-bottom:10px;color:#495057;">📋 Daftar Backup</h3>
+            <div class="backup-list" id="backupList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Kelola Hutang Type 1 -->
+<div id="modalDebt1" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('modalDebt1')">×</button>
+        <h2 id="modalDebt1Title">Kelola Hutang</h2>
+        <div id="debt1List" style="margin: 20px 0;"></div>
+        <div class="payment-form">
+            <h3>Tambah Hutang Baru</h3>
+            <div class="form-group">
+                <label>Nominal Hutang</label>
+                <input type="text" id="debt1Amount" placeholder="0" oninput="formatNumber(this)">
+            </div>
+            <button class="btn btn-primary" onclick="addDebt1()">➕ Tambah Hutang</button>
+        </div>
+        <div class="payment-form" style="margin-top: 15px;">
+            <h3>Bayar Hutang</h3>
+            <div class="form-group">
+                <label>Nominal Pembayaran</label>
+                <input type="text" id="payment1Amount" placeholder="0" oninput="formatNumber(this)">
+                <div class="hint-text">💡 Default: total sisa hutang. Bisa diedit untuk bayar sebagian.</div>
+            </div>
+            <button class="btn btn-success" onclick="payDebt1()">💵 Bayar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Kelola Hutang Type 2 -->
+<div id="modalDebt2" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('modalDebt2')">×</button>
+        <h2 id="modalDebt2Title">Kelola Hutang</h2>
+        <div id="debt2List" class="customer-list" style="margin: 20px 0;"></div>
+        <div class="payment-form">
+            <h3>Tambah Hutang Customer</h3>
+            <div class="form-group">
+                <label>Nama Customer</label>
+                <input type="text" id="customerName" placeholder="Nama customer">
+            </div>
+            <div class="form-group">
+                <label>Nominal Hutang</label>
+                <input type="text" id="debt2Amount" placeholder="0" oninput="formatNumber(this)">
+            </div>
+            <button class="btn btn-primary" onclick="addDebt2()">➕ Tambah Hutang</button>
+        </div>
+        <div class="payment-form" style="margin-top: 15px;">
+            <h3>Bayar Hutang Customer</h3>
+            <div class="form-group">
+                <label>Pilih Customer</label>
+                <select id="paymentCustomer" onchange="updatePayment2Default()"></select>
+            </div>
+            <div class="form-group">
+                <label>Nominal Pembayaran</label>
+                <input type="text" id="payment2Amount" placeholder="0" oninput="formatNumber(this)">
+                <div class="hint-text">💡 Default: sisa hutang customer yang dipilih. Bisa diedit.</div>
+            </div>
+            <button class="btn btn-success" onclick="payDebt2()">💵 Bayar</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Riwayat -->
+<div id="modalHistory" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal('modalHistory')">×</button>
+        <h2 id="modalHistoryTitle">Riwayat Transaksi</h2>
+        <div id="historyList" style="margin: 20px 0;"></div>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<script>
+    let agents = JSON.parse(localStorage.getItem('agents')) || [];
+    let currentAgentId = null;
+
+    // ==================== BACKUP SYSTEM ====================
+    const BACKUP_KEY = 'app_backups';
+    const MAX_BACKUPS = 7;
+    const BACKUP_RETENTION_DAYS = 7;
+
+    function getBackups() {
+        return JSON.parse(localStorage.getItem(BACKUP_KEY)) || [];
+    }
+
+    function saveBackups(backups) {
+        localStorage.setItem(BACKUP_KEY, JSON.stringify(backups));
+    }
+
+    function getTodayString() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    }
+
+    function formatBackupDate(dateStr) {
+        const d = new Date(dateStr);
+        const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+        const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+        return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    }
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function createBackup(silent = false) {
+        const backups = getBackups();
+        const today = getTodayString();
+        
+        // Cek apakah sudah ada backup hari ini
+        const todayBackup = backups.find(b => b.date === today);
+        if (todayBackup && !silent) {
+            showToast('Backup hari ini sudah ada', 'info');
+            return false;
+        }
+        if (todayBackup && silent) {
+            return false;
+        }
+
+        const backupData = {
+            id: Date.now(),
+            date: today,
+            timestamp: new Date().toISOString(),
+            data: agents,
+            size: 0
+        };
+        
+        const dataStr = JSON.stringify(backupData);
+        backupData.size = new Blob([dataStr]).size;
+
+        // Hapus backup lama (> 7 hari)
+        const now = new Date();
+        const filteredBackups = backups.filter(b => {
+            const backupDate = new Date(b.timestamp);
+            const diffDays = (now - backupDate) / (1000 * 60 * 60 * 24);
+            return diffDays <= BACKUP_RETENTION_DAYS;
+        });
+
+        // Tambahkan backup baru
+        filteredBackups.push(backupData);
+
+        // Batasi jumlah backup maksimal 7
+        while (filteredBackups.length > MAX_BACKUPS) {
+            filteredBackups.shift(); // hapus yang paling lama
+        }
+
+        saveBackups(filteredBackups);
+        
+        if (!silent) {
+            showToast('✅ Backup berhasil dibuat', 'success');
+            renderBackupList();
+            updateBackupInfo();
+        }
+        return true;
+    }
+
+    function checkAutoBackup() {
+        const backups = getBackups();
+        const today = getTodayString();
+        const todayBackup = backups.find(b => b.date === today);
+        
+        if (!todayBackup) {
+            // Belum backup hari ini, buat otomatis
+            createBackup(true);
+        }
+        
+        // Cleanup backup lama
+        cleanupOldBackups();
+    }
+
+    function cleanupOldBackups() {
+        const backups = getBackups();
+        const now = new Date();
+        const filtered = backups.filter(b => {
+            const backupDate = new Date(b.timestamp);
+            const diffDays = (now - backupDate) / (1000 * 60 * 60 * 24);
+            return diffDays <= BACKUP_RETENTION_DAYS;
+        });
+        
+        if (filtered.length !== backups.length) {
+            saveBackups(filtered);
+        }
+    }
+
+    function restoreBackup(id) {
+        if (!confirm('⚠️ Yakin ingin restore dari backup ini? Data saat ini akan ditimpa.')) return;
+        
+        const backups = getBackups();
+        const backup = backups.find(b => b.id === id);
+        if (!backup) {
+            showToast('Backup tidak ditemukan', 'error');
+            return;
+        }
+
+        agents = JSON.parse(JSON.stringify(backup.data));
+        saveData();
+        renderAgents();
+        showToast('✅ Data berhasil di-restore', 'success');
+    }
+
+    function deleteBackup(id) {
+        if (!confirm('Hapus backup ini?')) return;
+        let backups = getBackups();
+        backups = backups.filter(b => b.id !== id);
+        saveBackups(backups);
+        renderBackupList();
+        updateBackupInfo();
+        showToast('Backup dihapus', 'success');
+    }
+
+    function deleteAllBackups() {
+        if (!confirm('⚠️ Hapus SEMUA backup? Tindakan ini tidak bisa dibatalkan.')) return;
+        saveBackups([]);
+        renderBackupList();
+        updateBackupInfo();
+        showToast('Semua backup dihapus', 'success');
+    }
+
+    function createManualBackup() {
+        createBackup(false);
+    }
+
+    function exportBackup() {
+        const exportData = {
+            version: '1.0',
+            exportDate: new Date().toISOString(),
+            agents: agents
+        };
+        const dataStr = JSON.stringify(exportData, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const today = getTodayString();
+        a.href = url;
+        a.download = `backup-hutang-${today}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('✅ File backup berhasil didownload', 'success');
+    }
+
+    function importBackup(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                let dataToImport;
+                
+                if (imported.agents) {
+                    dataToImport = imported.agents;
+                } else if (Array.isArray(imported)) {
+                    dataToImport = imported;
+                } else {
+                    throw new Error('Format file tidak valid');
+                }
+
+                if (!confirm(`⚠️ Import ${dataToImport.length} agen? Data saat ini akan ditimpa.`)) return;
+                
+                agents = dataToImport;
+                saveData();
+                renderAgents();
+                showToast('✅ Data berhasil di-import', 'success');
+            } catch (err) {
+                showToast('❌ File tidak valid: ' + err.message, 'error');
+            }
+        };
+        reader.readAsText(file);
+        event.target.value = '';
+    }
+
+    function renderBackupList() {
+        const backups = getBackups();
+        const list = document.getElementById('backupList');
+        const today = getTodayString();
+
+        if (backups.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">💾</div>
+                    <p>Belum ada backup</p>
+                </div>
+            `;
+            return;
+        }
+
+        list.innerHTML = [...backups].reverse().map(b => {
+            const isToday = b.date === today;
+            const agentCount = b.data ? b.data.length : 0;
+            return `
+                <div class="backup-item ${isToday ? 'backup-today' : ''}">
+                    <div class="backup-item-info">
+                        <div class="backup-item-date">${formatBackupDate(b.timestamp)} ${isToday ? '<span style="color:#28a745;font-size:11px;">(Hari ini)</span>' : ''}</div>
+                        <div class="backup-item-meta">${agentCount} agen • ${formatBytes(b.size)}</div>
+                    </div>
+                    <div class="backup-item-actions">
+                        <button class="btn btn-success btn-sm" onclick="restoreBackup(${b.id})">♻️ Restore</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteBackup(${b.id})">🗑️</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateBackupInfo() {
+        const backups = getBackups();
+        const today = getTodayString();
+        const todayBackup = backups.find(b => b.date === today);
+        const lastBackup = backups.length > 0 ? backups[backups.length - 1] : null;
+        const totalSize = backups.reduce((sum, b) => sum + (b.size || 0), 0);
+
+        document.getElementById('backupStatus').textContent = todayBackup ? '✅ Sudah backup hari ini' : '⚠️ Belum backup hari ini';
+        document.getElementById('lastBackup').textContent = lastBackup ? formatBackupDate(lastBackup.timestamp) : 'Belum pernah';
+        document.getElementById('totalBackups').textContent = backups.length;
+        document.getElementById('backupSize').textContent = formatBytes(totalSize);
+    }
+
+    function showToast(message, type = 'info') {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.className = 'toast show ' + type;
+        setTimeout(() => {
+            toast.className = 'toast ' + type;
+        }, 3000);
+    }
+
+    // ==================== DATA MANAGEMENT ====================
+    function saveData() {
+        localStorage.setItem('agents', JSON.stringify(agents));
+        updateDashboard();
+    }
+
+    function getAgentDebt(agent) {
+        if (agent.type === '1') {
+            return agent.debts.reduce((sum, d) => sum + (d.amount - d.paid), 0);
+        } else {
+            return agent.customers.reduce((sum, c) => sum + (c.amount - c.paid), 0);
+        }
+    }
+
+    function sortAgents(agentsList) {
+        return [...agentsList].sort((a, b) => {
+            const debtA = getAgentDebt(a);
+            const debtB = getAgentDebt(b);
+            if (debtA > 0 && debtB === 0) return -1;
+            if (debtA === 0 && debtB > 0) return 1;
+            if (debtA > 0 && debtB > 0) return debtB - debtA;
+            return a.name.localeCompare(b.name, 'id', { sensitivity: 'base' });
+        });
+    }
+
+    function updateDashboard() {
+        document.getElementById('totalAgen').textContent = agents.length;
+        document.getElementById('totalType1').textContent = agents.filter(a => a.type === '1').length;
+        document.getElementById('totalType2').textContent = agents.filter(a => a.type === '2').length;
+        
+        let totalDebt = 0;
+        let agenAktif = 0;
+        agents.forEach(agent => {
+            const debt = getAgentDebt(agent);
+            totalDebt += debt;
+            if (debt > 0) agenAktif++;
+        });
+        
+        document.getElementById('totalHutang').textContent = formatRupiahShort(totalDebt);
+        document.getElementById('agenAktif').textContent = agenAktif;
+    }
+
+    function formatRupiah(angka) {
+        return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatRupiahShort(angka) {
+        if (angka >= 1000000000) return 'Rp ' + (angka / 1000000000).toFixed(1) + 'M';
+        if (angka >= 1000000) return 'Rp ' + (angka / 1000000).toFixed(1) + 'Jt';
+        return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatNumber(input) {
+        let value = input.value.replace(/\D/g, '');
+        input.value = value.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function formatNumberDisplay(num) {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function parseNumber(str) {
+        return parseInt(str.replace(/\./g, '')) || 0;
+    }
+
+    function formatDate(dateStr) {
+        const date = new Date(dateStr);
+        const day = String(date.getDate()).padStart(2, '0');
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}-${month}-${year}`;
+    }
+
+    function showTab(tabName, btn) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+        
+        document.getElementById('tab-' + tabName).classList.remove('hidden');
+        btn.classList.add('active');
+        
+        if (tabName === 'daftar') renderAgents();
+        if (tabName === 'backup') {
+            renderBackupList();
+            updateBackupInfo();
+        }
+    }
+
+    function renderAgents(filter = '') {
+        const agentList = document.getElementById('agentList');
+        const filtered = agents.filter(a => 
+            a.name.toLowerCase().includes(filter.toLowerCase())
+        );
+
+        if (filtered.length === 0) {
+            agentList.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <p>Belum ada agen terdaftar</p>
+                </div>
+            `;
+            return;
+        }
+
+        const sorted = sortAgents(filtered);
+
+        agentList.innerHTML = sorted.map(agent => {
+            const totalDebt = getAgentDebt(agent);
+            return `
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-info">
+                            <h3>${agent.name}</h3>
+                            <p>📍 ${agent.address}</p>
+                            <p>📱 ${agent.phone}</p>
+                        </div>
+                        <span class="agent-type type-${agent.type}">Type ${agent.type}</span>
+                    </div>
+                    <div class="agent-debt">
+                        <div>Sisa Hutang:</div>
+                        <div class="debt-amount">${formatRupiah(totalDebt)}</div>
+                    </div>
+                    <div class="agent-actions">
+                        <button class="btn btn-primary btn-sm" onclick="manageDebt(${agent.id})">💰 Kelola</button>
+                        <button class="btn btn-info btn-sm" onclick="showHistory(${agent.id})">📋 Riwayat</button>
+                        <button class="btn btn-warning btn-sm" onclick="editAgent(${agent.id})">✏️ Edit</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteAgent(${agent.id})">🗑️ Hapus</button>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function searchAgents() {
+        const filter = document.getElementById('searchInput').value;
+        renderAgents(filter);
+    }
+
+    document.getElementById('agentForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const id = document.getElementById('agentId').value;
+        const agent = {
+            id: id ? parseInt(id) : Date.now(),
+            name: document.getElementById('agentName').value,
+            address: document.getElementById('agentAddress').value,
+            phone: document.getElementById('agentPhone').value,
+            type: document.getElementById('agentType').value,
+            debts: [],
+            customers: [],
+            history: []
+        };
+
+        if (id) {
+            const index = agents.findIndex(a => a.id === parseInt(id));
+            agent.debts = agents[index].debts;
+            agent.customers = agents[index].customers;
+            agent.history = agents[index].history;
+            agents[index] = agent;
+        } else {
+            agents.push(agent);
+        }
+
+        saveData();
+        this.reset();
+        document.getElementById('agentId').value = '';
+        showTab('daftar', document.querySelectorAll('.tab')[0]);
+    });
+
+    function editAgent(id) {
+        const agent = agents.find(a => a.id === id);
+        document.getElementById('agentId').value = agent.id;
+        document.getElementById('agentName').value = agent.name;
+        document.getElementById('agentAddress').value = agent.address;
+        document.getElementById('agentPhone').value = agent.phone;
+        document.getElementById('agentType').value = agent.type;
+        showTab('tambah', document.querySelectorAll('.tab')[1]);
+    }
+
+    function deleteAgent(id) {
+        if (confirm('Yakin ingin menghapus agen ini?')) {
+            agents = agents.filter(a => a.id !== id);
+            saveData();
+            renderAgents();
+        }
+    }
+
+    function manageDebt(id) {
+        currentAgentId = id;
+        const agent = agents.find(a => a.id === id);
+        
+        if (agent.type === '1') {
+            document.getElementById('modalDebt1Title').textContent = `Kelola Hutang - ${agent.name}`;
+            renderDebt1();
+            document.getElementById('modalDebt1').classList.add('active');
+        } else {
+            document.getElementById('modalDebt2Title').textContent = `Kelola Hutang - ${agent.name}`;
+            renderDebt2();
+            document.getElementById('modalDebt2').classList.add('active');
+        }
+    }
+
+    function renderDebt1() {
+        const agent = agents.find(a => a.id === currentAgentId);
+        const activeDebts = agent.debts.filter(d => d.amount - d.paid > 0);
+        const totalOutstanding = activeDebts.reduce((sum, d) => sum + (d.amount - d.paid), 0);
+        
+        document.getElementById('payment1Amount').value = totalOutstanding > 0 ? formatNumberDisplay(totalOutstanding) : '';
+        
+        if (activeDebts.length === 0) {
+            document.getElementById('debt1List').innerHTML = '<p style="text-align:center;color:#6c757d;">Belum ada hutang</p>';
+            return;
+        }
+
+        const sortedDebts = [...activeDebts].sort((a, b) => (b.amount - b.paid) - (a.amount - a.paid));
+
+        document.getElementById('debt1List').innerHTML = sortedDebts.map((debt, index) => `
+            <div class="debt-item">
+                <div class="debt-item-header">
+                    <div>
+                        <strong>Hutang #${index + 1}</strong>
+                        <div class="debt-item-info">${formatDate(debt.date)}</div>
+                    </div>
+                    <span class="status-badge status-belum">Belum Lunas</span>
+                </div>
+                <div class="debt-item-amount">${formatRupiah(debt.amount - debt.paid)}</div>
+            </div>
+        `).join('') + `<div style="text-align:center;padding:10px;background:#e7f1ff;border-radius:10px;margin-top:10px;font-weight:bold;color:#667eea;">Total Sisa: ${formatRupiah(totalOutstanding)}</div>`;
+    }
+
+    function addDebt1() {
+        const amount = parseNumber(document.getElementById('debt1Amount').value);
+        if (amount <= 0) {
+            alert('Masukkan nominal yang valid');
+            return;
+        }
+
+        const agent = agents.find(a => a.id === currentAgentId);
+        agent.debts.push({
+            id: Date.now(),
+            amount: amount,
+            paid: 0,
+            date: new Date().toISOString(),
+            payments: []
+        });
+
+        agent.history.push({
+            type: 'tambah',
+            amount: amount,
+            date: new Date().toISOString(),
+            description: 'Tambah hutang baru'
+        });
+
+        saveData();
+        document.getElementById('debt1Amount').value = '';
+        renderDebt1();
+        renderAgents();
+    }
+
+    function payDebt1() {
+        const paymentAmount = parseNumber(document.getElementById('payment1Amount').value);
+        if (paymentAmount <= 0) {
+            alert('Masukkan nominal yang valid');
+            return;
+        }
+
+        const agent = agents.find(a => a.id === currentAgentId);
+        let remaining = paymentAmount;
+
+        const sortedDebts = [...agent.debts].sort((a, b) => new Date(a.date) - new Date(b.date));
+        
+        for (let debt of sortedDebts) {
+            if (remaining <= 0) break;
+            const outstanding = debt.amount - debt.paid;
+            if (outstanding > 0) {
+                const payment = Math.min(remaining, outstanding);
+                debt.paid += payment;
+                remaining -= payment;
+                debt.payments.push({
+                    amount: payment,
+                    date: new Date().toISOString()
                 });
-            });
+            }
         }
-    </script>
-</body>
+
+        if (remaining > 0) {
+            alert('Pembayaran melebihi total hutang');
+            return;
+        }
+
+        agent.history.push({
+            type: 'bayar',
+            amount: paymentAmount,
+            date: new Date().toISOString(),
+            description: 'Pembayaran hutang'
+        });
+
+        saveData();
+        document.getElementById('payment1Amount').value = '';
+        renderDebt1();
+        renderAgents();
+    }
+
+    function renderDebt2() {
+        const agent = agents.find(a => a.id === currentAgentId);
+        const activeCustomers = agent.customers.filter(c => c.amount - c.paid > 0);
+        
+        document.getElementById('payment2Amount').value = '';
+        
+        if (activeCustomers.length === 0) {
+            document.getElementById('debt2List').innerHTML = '<p style="text-align:center;color:#6c757d;">Belum ada hutang customer</p>';
+        } else {
+            const sortedCustomers = [...activeCustomers].sort((a, b) => (b.amount - b.paid) - (a.amount - a.paid));
+            document.getElementById('debt2List').innerHTML = sortedCustomers.map(customer => `
+                <div class="debt-item">
+                    <div class="debt-item-header">
+                        <div>
+                            <strong>${customer.name}</strong>
+                            <div class="debt-item-info">${formatDate(customer.date)}</div>
+                        </div>
+                        <span class="status-badge status-belum">Belum Lunas</span>
+                    </div>
+                    <div class="debt-item-amount">${formatRupiah(customer.amount - customer.paid)}</div>
+                </div>
+            `).join('');
+        }
+
+        const select = document.getElementById('paymentCustomer');
+        select.innerHTML = '<option value="">Pilih Customer</option>' + 
+            activeCustomers.map(c => `<option value="${c.id}">${c.name} - ${formatRupiah(c.amount - c.paid)}</option>`).join('');
+    }
+
+    function updatePayment2Default() {
+        const customerId = parseInt(document.getElementById('paymentCustomer').value);
+        if (!customerId) {
+            document.getElementById('payment2Amount').value = '';
+            return;
+        }
+        const agent = agents.find(a => a.id === currentAgentId);
+        const customer = agent.customers.find(c => c.id === customerId);
+        const outstanding = customer.amount - customer.paid;
+        document.getElementById('payment2Amount').value = formatNumberDisplay(outstanding);
+    }
+
+    function addDebt2() {
+        const name = document.getElementById('customerName').value.trim();
+        const amount = parseNumber(document.getElementById('debt2Amount').value);
+        
+        if (!name) {
+            alert('Masukkan nama customer');
+            return;
+        }
+        if (amount <= 0) {
+            alert('Masukkan nominal yang valid');
+            return;
+        }
+
+        const agent = agents.find(a => a.id === currentAgentId);
+        agent.customers.push({
+            id: Date.now(),
+            name: name,
+            amount: amount,
+            paid: 0,
+            date: new Date().toISOString(),
+            payments: []
+        });
+
+        agent.history.push({
+            type: 'tambah',
+            amount: amount,
+            date: new Date().toISOString(),
+            description: `Tambah hutang ${name}`
+        });
+
+        saveData();
+        document.getElementById('customerName').value = '';
+        document.getElementById('debt2Amount').value = '';
+        renderDebt2();
+        renderAgents();
+    }
+
+    function payDebt2() {
+        const customerId = parseInt(document.getElementById('paymentCustomer').value);
+        const paymentAmount = parseNumber(document.getElementById('payment2Amount').value);
+        
+        if (!customerId) {
+            alert('Pilih customer');
+            return;
+        }
+        if (paymentAmount <= 0) {
+            alert('Masukkan nominal yang valid');
+            return;
+        }
+
+        const agent = agents.find(a => a.id === currentAgentId);
+        const customer = agent.customers.find(c => c.id === customerId);
+        
+        const outstanding = customer.amount - customer.paid;
+        if (paymentAmount > outstanding) {
+            alert('Pembayaran melebihi hutang customer');
+            return;
+        }
+
+        customer.paid += paymentAmount;
+        customer.payments.push({
+            amount: paymentAmount,
+            date: new Date().toISOString()
+        });
+
+        agent.history.push({
+            type: 'bayar',
+            amount: paymentAmount,
+            date: new Date().toISOString(),
+            description: `Pembayaran ${customer.name}`
+        });
+
+        saveData();
+        document.getElementById('payment2Amount').value = '';
+        renderDebt2();
+        renderAgents();
+    }
+
+    function showHistory(id) {
+        const agent = agents.find(a => a.id === id);
+        document.getElementById('modalHistoryTitle').textContent = `Riwayat - ${agent.name}`;
+        
+        if (agent.history.length === 0) {
+            document.getElementById('historyList').innerHTML = '<p style="text-align:center;color:#6c757d;">Belum ada riwayat</p>';
+        } else {
+            document.getElementById('historyList').innerHTML = agent.history.slice().reverse().map(h => `
+                <div class="history-item">
+                    <div class="history-date">${formatDate(h.date)}</div>
+                    <div>${h.description}</div>
+                    <div class="history-amount">${h.type === 'tambah' ? '+' : '-'}${formatRupiah(h.amount)}</div>
+                </div>
+            `).join('');
+        }
+        
+        document.getElementById('modalHistory').classList.add('active');
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('active');
+        currentAgentId = null;
+    }
+
+    // ==================== INIT ====================
+    renderAgents();
+    updateDashboard();
+    
+    // Jalankan auto-backup saat aplikasi dibuka
+    checkAutoBackup();
+
+    // PWA Service Worker
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').then(reg => {
+                console.log('PWA Service Worker Terdaftar!');
+            }).catch(err => {
+                console.log('SW registration failed:', err);
+            });
+        });
+    }
+</script>
+/body>
 </html>
+</content>
+</writeFile>
+
+
+    
